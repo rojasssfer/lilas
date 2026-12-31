@@ -27,7 +27,6 @@ h3 { font-size: 17px; font-weight: 600; line-height: 1.3; }
 .boton:hover { background: #5c3a70; }
 .boton.claro { background: var(--lila); color: var(--tinta); }
 .boton.claro:hover { background: var(--lila-medio); }
-.boton.grande { min-height: 54px; padding-inline: 30px; }
 
 header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 28px; padding: 6px var(--lado); background: var(--lila); }
 .marca img { display: block; width: auto; height: 52px; }
@@ -123,6 +122,15 @@ h1 { font-size: clamp(34px, 4.6vw, 58px); line-height: 1.05; }
 .precio { margin: auto 0 14px; padding-top: 10px; font-size: 21px; font-weight: 600; }
 .precio span { display: inline-block; margin-left: 6px; color: var(--acento); font-size: 16px; }
 
+.somos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: center; gap: clamp(24px, 6vw, 90px); background: var(--lila); }
+.somos img { width: min(100%, 340px); height: auto; margin: auto; rotate: -8deg; }
+.somos h2 { margin-bottom: 20px; font-size: clamp(34px, 5vw, 58px); text-wrap: balance; }
+.somos p { max-width: 36em; margin-bottom: 14px; font-size: 19px; }
+.somos .direccion { margin: 24px 0 0; padding-top: 20px; border-top: 2px solid var(--lila-medio); }
+.somos .direccion a { display: inline-block; padding-block: 10px; font-weight: 600; }
+.somos .somos-titulo { margin-bottom: 8px; color: #6d3a88; font-weight: 600; }
+@media (max-width: 640px) { .somos { grid-template-columns: minmax(0, 1fr); } .somos img { width: 170px; } }
+
 .oscura { background: var(--tinta); color: #fff; }
 .pasos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 36px 0 44px; }
 .pasos li { padding-top: 20px; border-top: 1px solid var(--lila-medio); }
@@ -172,6 +180,72 @@ dialog h2 { font-size: 32px; }
   .adornos svg:nth-child(7) { top: 27% !important; }
   .pasos { grid-template-columns: minmax(0, 1fr); }
   .lista .boton { padding-inline: 8px; }
+}
+/* Vidriera: secciones con foto, tarjetas con relieve. */
+#categorias { flex-wrap: nowrap; gap: 10px; margin: 18px 0 0; padding: 8px var(--lado) 14px; overflow-x: auto; scrollbar-width: none; }
+#categorias::-webkit-scrollbar { display: none; }
+#categorias button { flex: 0 0 auto; display: grid; justify-items: center; gap: 8px; min-width: 112px; padding: 4px; border: 0; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.redondo { display: grid; place-items: center; width: 92px; height: 92px; overflow: hidden; border-radius: 50%; background: var(--lila); box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--lila); transition: box-shadow .2s, transform .2s; }
+.redondo img { width: 100%; height: 100%; object-fit: cover; }
+.redondo svg { width: 56%; fill: none; stroke: var(--tinta); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#categorias [aria-pressed=true] svg { stroke: var(--acento); }
+.redondo .mariposa { width: 62%; height: auto; }
+#categorias button:hover .redondo { transform: translateY(-4px); }
+#categorias [aria-pressed=true] .redondo { box-shadow: 0 0 0 3px #fff, 0 0 0 7px var(--acento); }
+
+.rubro h2 { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; font-size: clamp(34px, 5vw, 56px); }
+.rubro h2 span { padding-inline: 6px; background: linear-gradient(transparent 62%, var(--lila) 62% 92%, transparent 92%); }
+.rubro h2 svg { width: .62em; fill: none; stroke: var(--acento); stroke-width: 3; rotate: 12deg; }
+.rubro + .rubro::before { display: none; }
+
+.lista { gap: 22px; }
+.lista li { padding: 10px; border: 2px solid var(--lila); border-radius: 22px; background: #fff; }
+.rubro .lista li { transition: opacity .6s ease-out, transform .35s ease-out, box-shadow .25s, border-color .25s; }
+.lista .imagen { border-radius: 14px; }
+.lista .tira { transition: scale .5s ease-out; }
+.datos { display: flex; flex: 1; flex-direction: column; padding: 0 6px 6px; }
+.precio { color: var(--acento); font-size: 25px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+.boton.agregar { background: var(--acento); }
+.agregar { width: 100%; }
+.stock { margin-top: 8px; font-size: 15px; font-weight: 600; }
+.stock span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: #2f8a57; }
+.stock .pocas::before { background: #d08a1d; }
+.stock .no { color: var(--suave); }
+.stock .no::before { background: #b3202c; }
+.colores .agotado i { opacity: .55; background-image: linear-gradient(135deg, transparent 45%, #fff 45% 48%, var(--tinta) 48% 54%, #fff 54% 57%, transparent 57%) !important; }
+.sin-stock .imagen img { opacity: .5; }
+.boton.agregar:disabled, .boton.agregar:disabled:hover { background: #e6dfe9; color: var(--suave); cursor: not-allowed; }
+.cuenta button:disabled, .contador button:disabled { opacity: .35; cursor: not-allowed; }
+.cuenta { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; min-height: 44px; border: 2px solid var(--acento); border-radius: 8px; font-size: 18px; font-weight: 700; text-align: center; }
+.cuenta button { height: 40px; padding: 0; border: 0; background: var(--acento); color: #fff; font-size: 24px; line-height: 1; }
+.cuenta button:hover { background: #6d3a88; }
+.boton.agregar:hover { background: #6d3a88; }
+.promo { position: absolute; top: 12px; left: 12px; padding: 7px 13px; border-radius: 12px; background: var(--acento); color: #fff; font-size: 14px; font-weight: 600; line-height: 1.15; rotate: -5deg; pointer-events: none; }
+.promo b { display: block; font-size: 19px; }
+@media (hover: hover) {
+  .lista li:hover { z-index: 2; border-color: var(--acento); box-shadow: 0 22px 44px -14px rgb(138 79 168 / .6); transform: translateY(-6px) scale(1.03); }
+  .lista:has(li:hover) li:not(:hover, .oculto) { opacity: .7; }
+  /* El precio baja a ocupar el lugar del botón, que aparece al acercarse (o con el teclado). */
+  .lista .precio, .lista .comprar { transition: transform .28s ease-out, opacity .2s, background .15s; }
+  .lista li:not(:hover, :focus-within, :has(.cuenta)) .precio { transform: translateY(54px); }
+  .lista li:not(:hover, :focus-within, :has(.cuenta)) .comprar { opacity: 0; transform: translateY(14px); }
+  .lista li:hover .tira { scale: 1.04; }
+}
+.mensajera { position: fixed; z-index: 30; width: 56px; pointer-events: none; }
+
+@media (max-width: 900px) {
+  .lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
+@media (max-width: 640px) {
+  .lista li { padding: 7px; border-radius: 18px; }
+  .lista h3 { margin-top: 12px; }
+  .datos { padding: 0 4px 4px; }
+  .precio { font-size: 21px; }
+  .lista .boton { padding-inline: 8px; }
+  #categorias button { min-width: 88px; font-size: 14px; }
+  .redondo { width: 74px; height: 74px; }
+  .promo { top: 8px; left: 8px; padding: 5px 9px; font-size: 12px; }
+  .promo b { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html:not(.mover) { scroll-behavior: auto; }

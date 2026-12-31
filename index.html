@@ -2,6 +2,9 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
+<!-- Solo se ejecuta código propio: si alguien lograra meter un script ajeno, el navegador lo frena. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lila's blanquería y polirubro</title>
 <link rel="icon" href="fotos/logo.png">
@@ -10,19 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="estilos.css?v=10">
-<script>
-  // Las animaciones se apagan para quien pidió menos movimiento en su dispositivo.
-  // En la copia local (abierta desde la computadora) se ven siempre, para poder revisarlas.
-  const LOCAL = location.protocol === "file:" || location.hostname === "127.0.0.1";
-  const MOVER = LOCAL || !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (MOVER) document.documentElement.classList.add("mover");
-  // Entrada animada: se saltea si se llega con un enlace a una sección puntual.
-  if (MOVER && (!location.hash || location.hash === "#inicio")) {
-    document.documentElement.classList.add("intro");
-    setTimeout(() => document.documentElement.classList.remove("intro"), 8000); // por si algo falla
-  }
-</script>
+<link rel="stylesheet" href="estilos.css?v=20">
+<script src="inicio.js?v=20"></script>
 </head>
 <body>
 
@@ -30,6 +22,7 @@
   <a class="marca" href="#inicio"><img src="fotos/logo-trazo.png" width="430" height="292" alt="Lila's"></a>
   <nav aria-label="Principal">
     <a href="#productos">Productos</a>
+    <a href="#quienes-somos">Quiénes somos</a>
     <a href="#como-comprar">Cómo comprar</a>
   </nav>
   <button id="abrir-carrito" class="boton" type="button">Pedido <span id="cantidad" aria-label="productos en el pedido">0</span></button>
@@ -68,6 +61,17 @@
     <div id="lista"></div>
   </section>
 
+  <section id="quienes-somos" class="banda somos">
+    <img src="fotos/logo-mariposa-grande.png" alt="" loading="lazy">
+    <div>
+      <p class="somos-titulo">Quiénes somos</p>
+      <h2>Todo para tu casa, con un toque lila.</h2>
+      <p>Somos Lila's, blanquería y polirubro. Juntamos en un solo lugar lo que hace falta en casa: toallas, sábanas, cortinas, cosas para la cocina y también algo lindo para regalar.</p>
+      <p>Elegís tranquilo desde acá y nos escribís por WhatsApp. Te contestamos nosotros, te ayudamos con la medida o el color y coordinamos la entrega.</p>
+      <p class="direccion" hidden><b>Dónde estamos:</b> <span></span><br><a target="_blank" rel="noopener">Ver en el mapa</a></p>
+    </div>
+  </section>
+
   <section id="como-comprar" class="banda oscura">
     <h2>Comprar es simple</h2>
     <ol class="pasos">
@@ -91,6 +95,7 @@
     <h2 id="titulo-carrito">Tu pedido</h2>
     <button id="cerrar-carrito" class="boton claro" type="button">Cerrar</button>
   </div>
+  <p id="ajuste-stock" class="nota" role="status" hidden>Cambió el stock y ajustamos las cantidades de tu pedido.</p>
   <ul id="items"></ul>
   <div id="pie-carrito">
     <p id="descuento" class="total descuento"><span>Descuento por promo</span> <span id="ahorro"></span></p>
@@ -99,8 +104,8 @@
   </div>
 </dialog>
 
-<script src="productos.js?v=10"></script>
-<script src="app.js?v=10"></script>
-<script src="entrada.js?v=10"></script>
+<script src="productos.js?v=20"></script>
+<script src="app.js?v=20"></script>
+<script src="entrada.js?v=20"></script>
 </body>
 </html>
