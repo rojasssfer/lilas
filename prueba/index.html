@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prueba: Administrador de Lila's</title>
+<link rel="icon" href="../fotos/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<p class="prueba"><b>Versión de prueba.</b> Tocá todo lo que quieras: la tienda no cambia y al recargar vuelve todo como estaba.</p>
+<header>
+  <img src="../fotos/logo-trazo.png" width="430" height="292" alt="Lila's">
+  <strong>Administrador</strong>
+  <a href="../index.html" target="lilas-tienda">Ver la tienda</a>
+</header>
+
+<main id="vista-lista">
+  <div class="barra">
+    <h1>Productos <span id="cuantos"></span></h1>
+    <input id="buscar" type="search" placeholder="Buscar un producto" aria-label="Buscar un producto">
+    <button id="nuevo" class="boton" type="button">Nuevo producto</button>
+  </div>
+  <p id="celular" class="ayuda"></p>
+  <form id="local" class="local" autocomplete="off">
+    <label>Dirección<input id="direccion" maxlength="160" placeholder="Calle 123, barrio, ciudad"></label>
+    <button class="boton" type="submit">Guardar dirección</button>
+    <p id="estado-direccion" class="ayuda"></p>
+  </form>
+  <div id="lista"><p class="ayuda">Cargando…</p></div>
+</main>
+
+<main id="vista-editor" hidden>
+  <form id="editor" novalidate autocomplete="off">
+    <div class="barra">
+      <h1 id="titulo-editor" tabindex="-1"></h1>
+    </div>
+
+    <section>
+      <h2>Fotos</h2>
+      <p class="ayuda">La primera es la principal. Las demás se ven al deslizar.</p>
+      <div id="fotos" class="fotos"></div>
+      <input id="archivos" type="file" accept="image/*" multiple hidden>
+    </section>
+
+    <section class="campos">
+      <h2>Datos</h2>
+      <label class="ancho">Nombre<input id="nombre" maxlength="120" placeholder="Sábana ajustable Queen"></label>
+      <label>Sección<input id="categoria" maxlength="60" list="secciones" placeholder="Elegí una o escribí una nueva"><datalist id="secciones"></datalist></label>
+      <label>Precio<span class="pesos"><input id="precio" inputmode="numeric" placeholder="Vacío: Consultar precio"></span></label>
+      <label class="ancho">Descripción (opcional)<textarea id="detalle" rows="3" maxlength="600" placeholder="Medida, material, qué incluye"></textarea></label>
+      <fieldset class="ancho promo">
+        <legend>Promo por cantidad (opcional)</legend>
+        <label>Llevando<input id="promo-cantidad" inputmode="numeric" placeholder="3"></label>
+        <label>pagan en total<span class="pesos"><input id="promo-precio" inputmode="numeric" placeholder="5.000"></span></label>
+      </fieldset>
+    </section>
+
+    <section>
+      <h2>Colores disponibles</h2>
+      <p class="ayuda">Tocá los que tengas. Si no elegís ninguno, la tienda no muestra colores.</p>
+      <div id="colores" class="colores"></div>
+      <div class="color-nuevo">
+        <label>Otro color<input id="color-nombre" maxlength="30" placeholder="Mostaza"></label>
+        <label>Tono<input id="color-tono" type="color" value="#c99a2e"></label>
+        <button id="color-agregar" class="boton claro" type="button">Agregar color</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Stock</h2>
+      <p class="ayuda">Cuántas unidades te quedan. Con 0, la tienda avisa que no hay. Si lo dejás vacío, se puede pedir sin límite.</p>
+      <div id="stock" class="stock"></div>
+    </section>
+
+    <section>
+      <label class="tilde"><input id="visible" type="checkbox"> Mostrar en la tienda</label>
+      <p class="ayuda">Destildalo si no querés que el producto aparezca. Se guarda igual y lo volvés a mostrar cuando quieras.</p>
+    </section>
+
+    <div class="acciones">
+      <p id="error" role="alert"></p>
+      <button id="borrar" class="boton peligro" type="button">Borrar producto</button>
+      <button id="cancelar" class="boton claro" type="button">Cancelar</button>
+      <button id="guardar" class="boton" type="submit">Guardar</button>
+    </div>
+  </form>
+</main>
+
+<dialog id="ajuste" aria-labelledby="titulo-ajuste">
+  <h2 id="titulo-ajuste">Ajustar foto</h2>
+  <p class="ayuda">Arrastrá la foto para moverla. Así se va a ver en la tienda.</p>
+  <canvas id="lienzo" width="1200" height="1200"></canvas>
+  <label>Tamaño<input id="zoom" type="range" min="0" max="100"></label>
+  <div class="botones"><button id="ajuste-cancelar" class="boton claro" type="button">Cancelar</button><button id="ajuste-listo" class="boton" type="button">Listo</button></div>
+</dialog>
+
+<dialog id="pregunta" aria-labelledby="pregunta-texto">
+  <h2 id="pregunta-texto"></h2>
+  <p id="pregunta-detalle" class="ayuda"></p>
+  <div class="botones"><button id="pregunta-no" class="boton claro" type="button">Volver</button><button id="pregunta-si" class="boton peligro" type="button"></button></div>
+</dialog>
+
+<div id="mensaje" role="status" hidden><span></span><button type="button" hidden>Deshacer</button></div>
+<script src="../productos.js"></script>
+<script src="prueba.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
