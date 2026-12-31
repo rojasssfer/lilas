@@ -149,6 +149,7 @@
     const descuento = TIENDA.reduce((s, p) => s + ahorro(p), 0);
     const total = lineas.reduce((s, l) => s + l.n * l.p.precio, 0) - descuento;
     $("cantidad").textContent = lineas.reduce((s, l) => s + l.n, 0);
+    $("abrir-carrito").hidden = !lineas.length; // el botón aparece con el primer producto
     const faltan = lineas.some((l) => !l.p.precio);
     const textoTotal = !faltan ? pesos(total) : total ? `${pesos(total)} + a consultar` : "A consultar";
     $("total").textContent = textoTotal;
@@ -242,7 +243,7 @@
     const caja = e.target.closest("[data-producto]");
     if (!caja) return;
     const id = caja.dataset.producto, b = e.target.closest("button"), tira = caja.querySelector(".tira");
-    if (b?.dataset.agregar) { volar(b); cambiar(`${id}|${elegido[id] || ""}`, 1); }
+    if (b?.dataset.agregar) { $("abrir-carrito").hidden = false; volar(b); cambiar(`${id}|${elegido[id] || ""}`, 1); }
     else if (b?.dataset.restar) {
       // Resta del color marcado; si de ese no hay, del último que se agregó.
       const marcado = `${id}|${elegido[id] || ""}`;
